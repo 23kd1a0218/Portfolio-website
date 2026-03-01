@@ -1,0 +1,188 @@
+/* ================= GENERAL ================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: #333;
+    scroll-behavior: smooth;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #00f5ff;
+    transform: scale(1.1);
+}
+
+/* ================= ABOUT SECTION ================= */
+.about {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.about h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: slideDown 1s ease-in-out;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 60px 20px;
+}
+
+/* ================= PROFESSIONAL ANIMATED BOXES ================= */
+.box {
+    width: 350px;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    transition: all 0.5s ease;
+    animation: fadeUp 1s ease forwards, subtleFloat 6s ease-in-out infinite;
+}
+
+/* Hover Lift Effect */
+.box:hover {
+    transform: translateY(-15px) scale(1.04);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+}
+
+/* Light Sweep Shine Effect */
+.box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: 0.7s;
+}
+
+.box:hover::before {
+    left: 150%;
+}
+
+/* ================= CONTACT LINKS ================= */
+.box a {
+    color: #0077ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.box a:hover {
+    color: #ff00cc;
+}
+
+/* ================= FOOTER ================= */
+.contact-footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #111;
+    color: white;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideDown {
+    from {transform: translateY(-40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+@keyframes fadeUp {
+    from {transform: translateY(40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+/* Subtle Floating Animation */
+@keyframes subtleFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .box {
+        width: 90%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* ================= MINIMAL WHITE RESUME BUTTON ================= */
+.resume-btn {
+    display: inline-block !important;
+    text-decoration: none !important;
+    color: #ffffff !important;             /* white text */
+    border: 2px solid #ffffff !important;  /* tiny white outline box */
+    padding: 5px 12px !important;          /* small size */
+    border-radius: 5px !important;         /* rounded corners */
+    font-weight: bold !important;
+    margin-top: 10px;
+    font-size: 14px;
+    transition: all 0.3s !important;
+}
+
+.resume-btn:hover {
+    background-color: #ffffff !important;  /* white fill on hover */
+    color: #000000 !important;             /* text turns black */
+    border-color: #ffffff !important;
+    .linkedin-links {
+    text-align: center;
+    margin: 20px 0;
+}
+
